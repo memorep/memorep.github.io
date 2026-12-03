@@ -54,8 +54,8 @@ export const es: Dict = {
   altMove: san => `${san} también está en tu repertorio, pero esta línea espera otra jugada.`,
   correctMove: san => `Jugada correcta: ${san}`,
   show: 'Mostrar',
+  menu: 'Menú',
   analyseOnLichess: 'Analizar en Lichess ↗',
-  undo: '↶ Deshacer',
 
   statusGood: 'Sin errores ✓',
   statusRetry: 'Se preguntará de nuevo.',

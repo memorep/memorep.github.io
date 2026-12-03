@@ -54,8 +54,8 @@ export const pl: Dict = {
   altMove: san => `${san} też jest w twoim repertuarze, ale w tym wariancie oczekiwany jest inny ruch.`,
   correctMove: san => `Prawidłowy ruch: ${san}`,
   show: 'Pokaż',
+  menu: 'Menu',
   analyseOnLichess: 'Analizuj na Lichess ↗',
-  undo: '↶ Cofnij ruch',
 
   statusGood: 'Bez błędów ✓',
   statusRetry: 'Zostanie zadany ponownie.',

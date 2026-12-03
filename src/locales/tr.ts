@@ -52,8 +52,8 @@ export const tr = {
   altMove: (san: string) => `${san} de repertuvarında var, ama bu dalda başka bir hamle bekleniyor.`,
   correctMove: (san: string) => `Doğru hamle: ${san}`,
   show: 'Göster',
+  menu: 'Menü',
   analyseOnLichess: 'Lichess\'te analiz et ↗',
-  undo: '↶ Geri al',
 
   statusGood: 'Hatasız ✓',
   statusRetry: 'Tekrar sorulacak.',

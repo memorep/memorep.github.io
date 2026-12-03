@@ -54,8 +54,8 @@ export const ru: Dict = {
   altMove: san => `${san} тоже есть в твоём репертуаре, но в этом варианте ожидается другой ход.`,
   correctMove: san => `Правильный ход: ${san}`,
   show: 'Показать',
+  menu: 'Меню',
   analyseOnLichess: 'Анализ на Lichess ↗',
-  undo: '↶ Вернуть ход',
 
   statusGood: 'Без ошибок ✓',
   statusRetry: 'Будет задан снова.',

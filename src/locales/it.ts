@@ -54,8 +54,8 @@ export const it: Dict = {
   altMove: san => `Anche ${san} è nel tuo repertorio, ma questa linea si aspetta un'altra mossa.`,
   correctMove: san => `Mossa giusta: ${san}`,
   show: 'Mostra',
+  menu: 'Menu',
   analyseOnLichess: 'Analizza su Lichess ↗',
-  undo: '↶ Annulla mossa',
 
   statusGood: 'Nessun errore ✓',
   statusRetry: 'Verrà chiesta di nuovo.',

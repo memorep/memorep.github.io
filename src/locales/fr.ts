@@ -54,8 +54,8 @@ export const fr: Dict = {
   altMove: san => `${san} est aussi dans ton répertoire, mais cette ligne attend un autre coup.`,
   correctMove: san => `Bon coup : ${san}`,
   show: 'Montrer',
+  menu: 'Menu',
   analyseOnLichess: 'Analyser sur Lichess ↗',
-  undo: '↶ Reprendre',
 
   statusGood: 'Sans faute ✓',
   statusRetry: 'Sera reposée.',

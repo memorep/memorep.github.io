@@ -54,8 +54,8 @@ export const pt: Dict = {
   altMove: san => `${san} também está no seu repertório, mas esta linha espera outro lance.`,
   correctMove: san => `Lance correto: ${san}`,
   show: 'Mostrar',
+  menu: 'Menu',
   analyseOnLichess: 'Analisar no Lichess ↗',
-  undo: '↶ Voltar lance',
 
   statusGood: 'Sem erros ✓',
   statusRetry: 'Será perguntada de novo.',

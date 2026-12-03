@@ -50,9 +50,12 @@ function langDropdown() {
 }
 
 /** Top bar shared by every screen. */
-function topBar(brandClick: (() => void) | null, middle: Node | null, ...right: Node[]) {
+function topBar(left: (() => void) | { back: () => void } | null, middle: Node | null, ...right: Node[]) {
+  const leftEl = left && typeof left === 'object'
+    ? h('button', { class: 'btn secondary back-btn', onclick: () => left.back() }, `‹ ${t.menu}`)
+    : h('button', { class: 'brand', onclick: () => left?.() }, `♞ ${t.appName}`);
   return h('header', null,
-    h('button', { class: 'brand', onclick: () => brandClick?.() }, `♞ ${t.appName}`),
+    leftEl,
     middle ?? h('div', { class: 'spacer' }),
     h('div', { class: 'header-right' }, right),
   );
@@ -103,7 +106,7 @@ class App {
         h('div', { class: 'muted small' }, t.feedbackHint)),
       h('button', { class: 'menu-item', role: 'menuitem', onclick: () => this.confirmLogout() }, `⎋ ${t.logout}`),
     ]);
-    return topBar(() => this.home(), progress ?? null, langDropdown(), userMenu);
+    return topBar(progress ? { back: () => this.home() } : () => this.home(), progress ?? null, langDropdown(), userMenu);
   }
 
   private progressBar(s: NonNullable<AppState['session']>) {

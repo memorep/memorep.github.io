@@ -54,8 +54,8 @@ export const en: Dict = {
   altMove: san => `${san} is in your repertoire too, but this line expects a different move.`,
   correctMove: san => `Correct move: ${san}`,
   show: 'Show',
+  menu: 'Menu',
   analyseOnLichess: 'Analyse on Lichess ↗',
-  undo: '↶ Take back',
 
   statusGood: 'No mistakes ✓',
   statusRetry: 'Will be asked again.',

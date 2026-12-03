@@ -188,24 +188,6 @@ export class Trainer {
     }, 1000);
   }
 
-  /** Index of the user's previous move, i.e. where "take back" returns to. */
-  private undoTarget(): number {
-    for (let j = this.idx - 1; j >= 0; j--) if (this.line.plies[j].turn === this.line.color) return j;
-    return -1;
-  }
-
-  private undo() {
-    const j = this.undoTarget();
-    if (j < 0 || this.reviewing) return;
-    clearTimeout(this.timer);
-    this.cg.cancelPremove();
-    this.idx = j;
-    this.shown = false;
-    this.setMessage(null);
-    this.syncBoard();
-    this.renderPlayPanel();
-  }
-
   private msgEl = h('div', { class: 'msg' });
   private btnSlot = h('div', { class: 'show-slot' });
 
@@ -216,7 +198,6 @@ export class Trainer {
         h('p', { class: 'hint' }, t.playHint),
         this.msgEl,
         this.btnSlot,
-        h('button', { class: 'btn secondary undo', disabled: this.undoTarget() < 0, onclick: () => this.undo() }, t.undo),
       ),
     );
   }
@@ -333,10 +314,7 @@ export class Trainer {
   }
 
   private onKey(e: KeyboardEvent) {
-    if (!this.reviewing) {
-      if (e.key === 'ArrowLeft') this.undo();
-      return;
-    }
+    if (!this.reviewing) return;
     if (e.key === 'ArrowLeft') this.goto(this.reviewIdx - 1);
     else if (e.key === 'ArrowRight') this.goto(this.reviewIdx + 1);
     else if (e.key === 'Enter') { e.preventDefault(); this.next(); }

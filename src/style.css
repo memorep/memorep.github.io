@@ -203,8 +203,6 @@ main.train-root { flex: 1; display: flex; }
 .toggle input { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
 
 /* training */
-.undo { margin-top: .7rem; }
-.undo:disabled { opacity: .4; cursor: default; }
 a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none !important; }
 a.mistake { text-decoration: none !important; }
 
@@ -215,3 +213,4 @@ a.mistake { text-decoration: none !important; }
   header .progress .label { margin-top: 0; white-space: nowrap; }
   .user-name { max-width: 6.5rem; }
 }
+.back-btn { padding: .4rem .8rem; white-space: nowrap; }

@@ -54,8 +54,8 @@ export const de: Dict = {
   altMove: san => `${san} ist auch in deinem Repertoire, aber diese Variante erwartet einen anderen Zug.`,
   correctMove: san => `Richtiger Zug: ${san}`,
   show: 'Zeigen',
+  menu: 'Menü',
   analyseOnLichess: 'Auf Lichess analysieren ↗',
-  undo: '↶ Zurücknehmen',
 
   statusGood: 'Fehlerfrei ✓',
   statusRetry: 'Wird erneut abgefragt.',
