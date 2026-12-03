@@ -36,6 +36,7 @@ Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.
 - [chessground](https://github.com/lichess-org/chessground) and [chessops](https://github.com/niklasf/chessops) (GPL-3.0) by the Lichess team
 - Opening names: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0)
 - Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT)
+- App icon knight: cburnett piece set by Colin M.L. Burnett (GPLv2+), rendered with `npm run icons`
 
 ## License
 
