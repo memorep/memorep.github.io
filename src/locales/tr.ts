@@ -59,7 +59,7 @@ export const tr = {
   statusRetry: 'Tekrar sorulacak.',
   statusBad: 'Bu dalda hata yaptın.',
   noAnswer: 'Bu noktada henüz cevabın yok. Çalışmana eklemek isteyebilirsin.',
-  mistakesTitle: 'Hataların (Lichess\'te incelemek için tıkla):',
+  mistakesTitle: 'Hataların (tahtada görmek için tıkla):',
   correctIs: (san: string) => ` → doğrusu ${san}`,
   analysePosition: 'Bu pozisyonu Lichess\'te analiz et ↗',
   next: 'Sonraki ›',

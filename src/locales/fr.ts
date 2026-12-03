@@ -61,7 +61,7 @@ export const fr: Dict = {
   statusRetry: 'Sera reposée.',
   statusBad: 'Tu as fait une erreur dans cette ligne.',
   noAnswer: 'Tu n\'as pas encore de réponse ici. Tu peux en ajouter une à ton étude.',
-  mistakesTitle: 'Tes erreurs (touche pour les revoir sur Lichess) :',
+  mistakesTitle: "Tes erreurs (touche pour les voir sur l'échiquier) :",
   correctIs: san => ` → bon coup : ${san}`,
   analysePosition: 'Analyser cette position sur Lichess ↗',
   next: 'Suivant ›',

@@ -61,7 +61,7 @@ export const es: Dict = {
   statusRetry: 'Se preguntará de nuevo.',
   statusBad: 'Cometiste un error en esta línea.',
   noAnswer: 'Aún no tienes respuesta aquí. Quizá quieras añadirla a tu estudio.',
-  mistakesTitle: 'Tus errores (toca para revisarlos en Lichess):',
+  mistakesTitle: 'Tus errores (toca para verlos en el tablero):',
   correctIs: san => ` → correcta: ${san}`,
   analysePosition: 'Analizar esta posición en Lichess ↗',
   next: 'Siguiente ›',

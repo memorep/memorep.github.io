@@ -5,7 +5,7 @@ import type { Key } from 'chessground/types';
 import { Chess, normalizeMove } from 'chessops/chess';
 import { parseFen, makeFen } from 'chessops/fen';
 import { makeSan } from 'chessops/san';
-import { parseUci, parseSquare } from 'chessops/util';
+import { parseUci, parseSquare, makeUci } from 'chessops/util';
 import { chessgroundDests } from 'chessops/compat';
 import type { Color, Line, Ply, Shape } from './types';
 import { t } from './i18n';
@@ -38,6 +38,7 @@ const REPLY_MS = 250;
 interface Mistake {
   plyIdx: number;
   san: string;
+  uci: string;
   fenAfter: string;
 }
 
@@ -165,7 +166,7 @@ export class Trainer {
       if (!this.mistakes.some(m => m.plyIdx === this.idx && m.san === san)) {
         const after = pos.clone();
         after.play(move);
-        this.mistakes.push({ plyIdx: this.idx, san, fenAfter: makeFen(after.toSetup()) });
+        this.mistakes.push({ plyIdx: this.idx, san, uci: makeUci(move), fenAfter: makeFen(after.toSetup()) });
       }
       this.setMessage('error', t.wrong(san));
       this.renderErrorButtons();
@@ -253,13 +254,21 @@ export class Trainer {
       ? h('div', { class: 'status good' }, t.statusGood)
       : h('div', { class: 'status bad' }, this.opts.retryMistakes ? t.statusRetry : t.statusBad);
 
-    const mistakes = this.mistakes.length > 0 && h('div', { class: 'mistakes' },
+    // One row per move where mistakes were made: "11. Bf4, Re1, Ng5 → correct: Nc3".
+    const byPly = new Map<number, Mistake[]>();
+    for (const m of this.mistakes) byPly.set(m.plyIdx, [...(byPly.get(m.plyIdx) ?? []), m]);
+    this.mistakeRows = new Map();
+    const mistakes = byPly.size > 0 && h('div', { class: 'mistakes' },
       h('div', { class: 'muted small' }, t.mistakesTitle),
-      this.mistakes.map(m => h('a', { class: 'mistake', href: lichessAnalysisUrl(m.fenAfter, l.color), target: '_blank', rel: 'noopener' },
-        h('span', { class: 'bad-move' }, `${this.moveLabel(m.plyIdx)} ${m.san}`),
-        h('span', { class: 'muted' }, t.correctIs(l.plies[m.plyIdx].san)),
-        h('span', { class: 'go' }, '↗'),
-      )),
+      h('div', { class: 'mistake-list' },
+        [...byPly.entries()].sort((a, b) => a[0] - b[0]).map(([plyIdx, ms]) => {
+          const row = h('button', { class: 'mistake', onclick: () => this.showMistakes(plyIdx) },
+            h('span', { class: 'bad-move' }, `${this.moveLabel(plyIdx)} ${ms.map(m => m.san).join(', ')}`),
+            h('span', { class: 'muted' }, t.correctIs(l.plies[plyIdx].san)),
+          );
+          this.mistakeRows.set(plyIdx, row);
+          return row;
+        })),
     );
 
     this.analyseLink = h('a', { class: 'btn secondary analyse-btn', target: '_blank', rel: 'noopener' }, t.analysePosition);
@@ -287,10 +296,27 @@ export class Trainer {
     this.goto(this.reviewIdx);
   }
 
+  /** Board at the position where the mistakes were made: wrong moves in red, the right one in green. */
+  private showMistakes(plyIdx: number) {
+    const ply = this.line.plies[plyIdx];
+    this.goto(plyIdx);
+    this.cg.setAutoShapes([
+      ...this.mistakes.filter(m => m.plyIdx === plyIdx).map(m => {
+        const [orig, dest] = uciSquares(ply.fenBefore, m.uci);
+        return { orig, dest, brush: 'red' };
+      }),
+      { orig: uciSquares(ply.fenBefore, ply.uci)[0], dest: uciSquares(ply.fenBefore, ply.uci)[1], brush: 'green' },
+    ]);
+    this.mistakeRows.get(plyIdx)?.classList.add('active');
+  }
+
+  private mistakeRows = new Map<number, HTMLElement>();
+
   private goto(i: number) {
     const n = this.line.plies.length;
     i = Math.max(0, Math.min(n, i));
     this.reviewIdx = i;
+    this.mistakeRows.forEach(r => r.classList.remove('active'));
     const ply = i > 0 ? this.line.plies[i - 1] : undefined;
     const fen = ply ? ply.fen : this.line.startFen;
     const pos = posFromFen(fen);

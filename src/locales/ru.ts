@@ -61,7 +61,7 @@ export const ru: Dict = {
   statusRetry: 'Будет задан снова.',
   statusBad: 'В этом варианте была ошибка.',
   noAnswer: 'Здесь у тебя пока нет ответа. Можно добавить его в исследование.',
-  mistakesTitle: 'Твои ошибки (нажми, чтобы разобрать на Lichess):',
+  mistakesTitle: 'Твои ошибки (нажми, чтобы увидеть на доске):',
   correctIs: san => ` → правильно: ${san}`,
   analysePosition: 'Анализировать позицию на Lichess ↗',
   next: 'Далее ›',

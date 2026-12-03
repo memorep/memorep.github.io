@@ -165,13 +165,14 @@ main.train-root { flex: 1; display: flex; }
 /* review: mistakes */
 .mistakes { display: grid; gap: .3rem; margin: .2rem 0 .5rem; }
 .mistake {
-  display: flex; align-items: center; gap: .3rem; text-align: left; width: 100%;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem; text-align: left; width: 100%;
   background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
   color: var(--text); font: inherit; padding: .45rem .6rem; cursor: pointer;
 }
 .mistake:hover { border-color: var(--blue); }
 .mistake .bad-move { color: #ff9d8c; font-weight: 600; }
-.mistake .go { margin-left: auto; }
+.mistake-list { display: grid; gap: .3rem; max-height: 168px; overflow-y: auto; padding-right: 2px; }
+.mistake.active { border-color: var(--accent); background: rgba(98, 153, 36, .15); }
 .analyse-btn { width: 100%; margin-bottom: .5rem; }
 
 /* header dropdowns (language, user) */
